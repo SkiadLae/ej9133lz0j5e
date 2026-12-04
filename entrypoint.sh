@@ -1,4 +1,5 @@
 #!/bin/sh
+# trigger: remoud redeploy 2026-12-04
 # Generic xray entrypoint for Docker-based PaaS.
 # Env vars (all set by the platform or by `runway app config set` / deploy env):
 #   PORT       - port the platform gives the container (default 8080)
@@ -17,6 +18,7 @@ TRANSPORT="${TRANSPORT:-ws}"
 # Enumerated transports (see templates/cases.py). Invalid value -> list all cases and exit.
 case "$TRANSPORT" in
   ws|xhttp|tcp) ;;
+  
   *)
     echo "invalid TRANSPORT='$TRANSPORT'. Valid cases:" >&2
     echo "  ws    - VLESS+WS+TLS /ws (default; Eurobase, Zode, Blaxel, Upstash)" >&2
