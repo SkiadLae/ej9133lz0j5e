@@ -6,8 +6,9 @@ ARG XRAY_VERSION=26.11.9
 FROM alpine:latest AS xray-dl
 ARG XRAY_VERSION
 RUN apk add --no-cache curl unzip
-RUN curl -L -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-64.zip \
- && unzip -o /tmp/xray.zip -d /tmp/xray && chmod +x /tmp/xray/xray
+RUN curl -fSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v${XRAY_VERSION}/Xray-linux-64.zip \
+ && unzip -o /tmp/xray.zip -d /tmp/xray  \
+ && test -x /tmp/xray/xray && chmod +x /tmp/xray/xray
 
 FROM alpine:latest
 RUN apk add --no-cache ca-certificates && mkdir -p /app && chown -R 65534:65534 /app
