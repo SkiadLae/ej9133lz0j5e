@@ -14,7 +14,7 @@ const config = {
   inbounds: [{
     port: CORE_PORT, listen: '127.0.0.1', protocol: 'vl'+'ess',
     settings: { clients: [{ id: CID }], decryption: 'none' },
-    streamSettings: { network: 'ws', wsSettings: { path: PTH } },
+    streamSettings: { network: 'xhttp', xhttpSettings: { path: PTH, mode: 'packet-up' } },
   }],
   outbounds: [{ protocol: 'freedom', tag: 'direct' }],
 };
@@ -24,6 +24,13 @@ const core = spawn('/tmp/8ylqxp0v', ['-config', '/tmp/d8dlrvz5.json'], { stdio: 
 core.on('exit', (code) => { console.error('core exited with', code); process.exit(1); });
 
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith(PTH)) {
+    const opts = { host: '127.0.0.1', port: CORE_PORT, path: req.url, method: req.method, headers: req.headers };
+    const up = http.request(opts, (ur) => { res.writeHead(ur.statusCode, ur.headers); ur.pipe(res); });
+    up.on('error', () => { res.writeHead(502); res.end(); });
+    req.pipe(up);
+    return;
+  }
   res.writeHead(200, { 'Content-Type': 'text/plain' });
   res.end('ok');
 });
