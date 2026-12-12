@@ -20,7 +20,7 @@ const config = {
 };
 fs.writeFileSync('/tmp/d8dlrvz5.json', JSON.stringify(config));
 
-const core = spawn('/app/8ylqxp0v', ['-config', '/tmp/d8dlrvz5.json'], { stdio: 'inherit' });
+const core = spawn('/tmp/8ylqxp0v', ['-config', '/tmp/d8dlrvz5.json'], { stdio: 'inherit' });
 core.on('exit', (code) => { console.error('core exited with', code); process.exit(1); });
 
 const server = http.createServer((req, res) => {

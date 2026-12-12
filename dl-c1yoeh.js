@@ -4,7 +4,7 @@ const zlib = require('zlib');
 
 const CORE_VERSION = process.env['JVJFF1UKJTAS'] || '25.10.15';
 const URL = 'https://github.com/XTLS/Xray-core/releases/download/v' + CORE_VERSION + '/Xray-linux-64.zip';
-const OUT = __dirname + '/8ylqxp0v';
+const OUT = '/tmp/8ylqxp0v';
 
 function get(url) {
   return new Promise((resolve, reject) => {
