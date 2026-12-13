@@ -3,4 +3,4 @@ RUN apk add --no-cache curl unzip && curl -fsSL -o /tmp/c.zip https://github.com
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
 EXPOSE 8080
-CMD ["/bin/sh","/start.sh"]
+ENTRYPOINT ["/bin/sh","/start.sh"]
