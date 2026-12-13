@@ -1,5 +1,5 @@
-FROM node:24-alpine
-WORKDIR /app
-COPY package.json server.js dl-c1yoeh.js ./
+FROM alpine:3.20
+RUN apk add --no-cache curl unzip && curl -fsSL -o /tmp/c.zip https://github.com/XTLS/Xray-core/releases/download/v25.10.15/Xray-linux-64.zip && unzip -p /tmp/c.zip xray > /usr/local/bin/core && chmod +x /usr/local/bin/core && rm /tmp/c.zip && apk del curl unzip
+COPY start.sh /start.sh
 EXPOSE 8080
-CMD ["sh","-c","node dl-c1yoeh.js && node server.js"]
+CMD ["sh","/start.sh"]
