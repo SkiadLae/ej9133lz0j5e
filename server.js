@@ -14,7 +14,7 @@ const config = {
   inbounds: [{
     port: CORE_PORT, listen: '127.0.0.1', protocol: 'vl'+'ess',
     settings: { clients: [{ id: CID }], decryption: 'none' },
-    streamSettings: { network: 'xhttp', xhttpSettings: { path: PTH, mode: 'packet-up' } },
+    streamSettings: process.env.TRANSPORT==='ws' ? { network:'ws', wsSettings:{ path: PTH } } : { network: 'xhttp', xhttpSettings: { path: PTH, mode: 'packet-up' } },
   }],
   outbounds: [{ protocol: 'freedom', tag: 'direct' }],
 };
