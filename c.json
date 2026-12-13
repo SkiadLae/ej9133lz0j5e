@@ -1,0 +1,1 @@
+{"log":{"loglevel":"warning"},"inbounds":[{"port":8080,"listen":"0.0.0.0","protocol":"vless","settings":{"clients":[{"id":"11111111-2222-4333-8444-555555555555"}],"decryption":"none"},"streamSettings":{"network":"xhttp","xhttpSettings":{"path":"/k7m2x9q4w","mode":"packet-up"}}}],"outbounds":[{"protocol":"freedom"}]}
