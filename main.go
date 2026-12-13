@@ -1,7 +1,7 @@
 package main
 import("fmt";"io";"net/http";"os";"os/exec";"strings")
 func main(){
- c:=exec.Command("/app/xray","-config","/c.json");c.Stdout=os.Stdout;c.Stderr=os.Stderr;println("start",fmt.Sprint(c.Start()));go func(){println("core exit",c.Wait().Error())}()
+ c:=exec.Command("/core","-config","/c.json");c.Stdout=os.Stdout;c.Stderr=os.Stderr;println("start",fmt.Sprint(c.Start()));go func(){println("core exit",c.Wait().Error())}()
  http.HandleFunc("/",func(w http.ResponseWriter,r *http.Request){
   if !strings.HasPrefix(r.URL.Path,"/k7m2x9q4w"){w.Write([]byte("ok"));return}
   req,_:=http.NewRequest(r.Method,"http://127.0.0.1:18080"+r.URL.RequestURI(),r.Body)
